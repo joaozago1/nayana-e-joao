@@ -4,6 +4,24 @@
   // 1º de maio de 2027, 14h no horário de Brasília (UTC-3)
   var WEDDING = new Date('2027-05-01T14:00:00-03:00');
   var VENUE = 'Villa Casarão, Rod. Baldicero Filomeno, 11789 - Ribeirão da Ilha, Florianópolis - SC, 88064-002';
+  // Prazo do RSVP: 15/01/2027, até 23h59 em Brasília
+  var RSVP_DEADLINE = new Date('2027-01-15T23:59:59-03:00');
+
+  /* ---------- Para onde vão as confirmações ----------
+     Funciona com um Google Forms (respostas caem numa planilha):
+     1. Crie o formulário com as perguntas abaixo (todas como "resposta curta"/"parágrafo").
+     2. Em ⋮ > "Gerar link pré-preenchido", preencha tudo e copie o link: ele mostra os
+        códigos entry.XXXXXXX de cada pergunta.
+     3. Cole aqui o endereço terminando em /formResponse e os códigos de cada campo. */
+  var RSVP_FORM = {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSe7gyoZPU3WGAgeq4ynFxIC-wJ9uXfHgd7LGAvPua43Kr8d_A/formResponse',
+    fields: {
+      nome: 'entry.1239469285',
+      presenca: 'entry.2077747102',   // "Sim" ou "Não"
+      pessoas: 'entry.573099491',     // número (0 se não vier)
+      observacoes: 'entry.1271502599' // restrição alimentar / recado (opcional)
+    }
+  };
 
   /* ---------- Hospedagem ---------- */
   var STAYS = [
@@ -227,7 +245,7 @@
   /* ---------- Adicionar à agenda ---------- */
   function setupCalendar() {
     var title = 'Casamento Nayana & João Gabriel';
-    var details = 'Traje: esporte fino. Mais informações no site do casamento.';
+    var details = 'Traje: social. Após a cerimônia, os convidados serão recepcionados no mesmo local. Mais informações em https://nayanaejoao.com.br';
     // 14h às 23h em Brasília = 17h às 02h UTC
     var start = '20270501T170000Z', end = '20270502T020000Z';
 
@@ -250,7 +268,7 @@
           'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
           'DTSTART:' + start, 'DTEND:' + end,
           'SUMMARY:' + title,
-          'DESCRIPTION:' + details,
+          'DESCRIPTION:' + details.replace(/,/g, '\\,'),
           'LOCATION:' + VENUE.replace(/,/g, '\\,'),
           'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Amanhã é o casamento!', 'END:VALARM',
           'END:VEVENT', 'END:VCALENDAR'
@@ -263,6 +281,109 @@
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       });
     }
+  }
+
+  /* ---------- Confirmação de presença ---------- */
+  function setupRsvp() {
+    var form = document.getElementById('rsvpForm');
+    if (!form) return;
+    var status = document.getElementById('rsvpStatus');
+    var ifYes = document.getElementById('rsvpIfYes');
+    var countOut = document.getElementById('rsvpPessoas');
+    var more = document.getElementById('rsvpMore');
+    var obs = document.getElementById('rsvp-obs');
+    var MAX_PEOPLE = 6;
+    var count = 1;
+
+    if (new Date() > RSVP_DEADLINE) {
+      form.hidden = true;
+      document.getElementById('rsvpClosed').hidden = false;
+      return;
+    }
+
+    function say(msg, kind) {
+      status.textContent = msg;
+      status.className = 'rsvp__status' + (kind ? ' is-' + kind : '');
+    }
+
+    form.querySelectorAll('input[name="presenca"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        r.closest('.field').classList.remove('is-invalid');
+        ifYes.hidden = r.value !== 'Sim';
+        say('');
+      });
+    });
+    form.elements.nome.addEventListener('input', function () {
+      this.closest('.field').classList.remove('is-invalid');
+    });
+
+    function setCount(n) {
+      count = Math.max(1, Math.min(MAX_PEOPLE, n));
+      countOut.textContent = count;
+      form.querySelector('[data-step="-1"]').disabled = count === 1;
+      form.querySelector('[data-step="1"]').disabled = count === MAX_PEOPLE;
+    }
+    form.querySelectorAll('.stepper__btn').forEach(function (b) {
+      b.addEventListener('click', function () { setCount(count + Number(b.dataset.step)); });
+    });
+    setCount(1);
+
+    more.addEventListener('click', function () {
+      obs.hidden = false;
+      more.hidden = true;
+      more.setAttribute('aria-expanded', 'true');
+      obs.focus();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nome = form.elements.nome.value.trim();
+      var choice = form.querySelector('input[name="presenca"]:checked');
+      form.querySelectorAll('.is-invalid').forEach(function (n) { n.classList.remove('is-invalid'); });
+      if (!nome || !choice) {
+        if (!nome) form.elements.nome.closest('.field').classList.add('is-invalid');
+        if (!choice) form.querySelector('input[name="presenca"]').closest('.field').classList.add('is-invalid');
+        say(!nome ? 'Escreva seu nome, por favor.' : 'Conte pra gente se você vem.', 'error');
+        (nome ? form.querySelector('input[name="presenca"]') : form.elements.nome).focus();
+        return;
+      }
+      if (!RSVP_FORM.action) {
+        say('A confirmação on-line ainda não está ativa. Volte em breve ou fale diretamente com os noivos.', 'error');
+        return;
+      }
+
+      var going = choice.value === 'Sim';
+      var values = {
+        nome: nome,
+        presenca: choice.value,
+        pessoas: going ? String(count) : '0',
+        observacoes: obs.value.trim()
+      };
+      var body = new FormData();
+      Object.keys(values).forEach(function (k) {
+        if (RSVP_FORM.fields[k]) body.append(RSVP_FORM.fields[k], values[k]);
+      });
+
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      say('Enviando…');
+      // O Google Forms não libera CORS: o envio funciona, mas a resposta é opaca.
+      fetch(RSVP_FORM.action, { method: 'POST', mode: 'no-cors', body: body })
+        .then(function () {
+          var first = nome.split(' ')[0];
+          form.innerHTML = '<div class="rsvp__done">' +
+            '<span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>' +
+            '<h3>' + (going ? 'Obrigado, ' : 'Obrigado por avisar, ') + first.replace(/[<>&"]/g, '') + '!</h3>' +
+            '<p>' + (going
+              ? (count > 1 ? 'Confirmamos ' + count + ' pessoas. ' : 'Presença confirmada. ') +
+                'Mal podemos esperar para celebrar com você no dia 1º de maio!'
+              : 'Sentiremos sua falta, mas ficamos felizes com o carinho.') + '</p></div>';
+        })
+        .catch(function () {
+          btn.disabled = false;
+          say('Não conseguimos enviar agora. Verifique sua conexão e tente de novo.', 'error');
+        });
+    });
   }
 
   /* ---------- Menu ---------- */
@@ -307,7 +428,7 @@
 
   /* ---------- Animação ao rolar ---------- */
   function setupReveal() {
-    document.querySelectorAll('.section__head, .details, .dress, .map-wrap, .tip, .note, .beauty__card, .gifts > *')
+    document.querySelectorAll('.section__head, .details, .dress, .map-wrap, .tip, .note, .beauty__card, .formality, .look, .heads-up, .rsvp__form, .gifts > *')
       .forEach(function (n) { n.classList.add('reveal'); });
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -326,6 +447,7 @@
   renderPlaces();
   startCountdown();
   setupCalendar();
+  setupRsvp();
   setupMenu();
   setupReveal();
 })();

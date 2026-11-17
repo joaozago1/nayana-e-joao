@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nayana & João Gabriel · 01.05.2027</title>
-  <meta name="description" content="Casamento de Nayana Rezende Vieira e João Gabriel Zago — 1º de maio de 2027, Villa Casarão, Ribeirão da Ilha, Florianópolis. Informações para os convidados.">
-  <meta name="theme-color" content="#F4EEE7">
+  <meta name="description" content="Casamento de Nayana e João Gabriel — 1º de maio de 2027, às 14h, na Villa Casarão, Ribeirão da Ilha, Florianópolis. Confirme sua presença até 15/01/2027.">
+  <meta name="theme-color" content="#FFFFFF">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nayana & João Gabriel · 01.05.2027">
-  <meta property="og:description" content="Informações para os convidados: local, horário, traje, hospedagem e dicas de Florianópolis.">
+  <meta property="og:description" content="Confirme sua presença até 15/01/2027 e veja local, horário, traje, hospedagem e dicas de Florianópolis.">
   <meta property="og:url" content="https://nayanaejoao.com.br/">
   <meta property="og:image" content="https://nayanaejoao.com.br/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -33,11 +33,13 @@
     </button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#evento">O grande dia</a>
+      <a href="#traje">Traje</a>
       <a href="#como-chegar">Como chegar</a>
       <a href="#hospedagem">Hospedagem</a>
       <a href="#beleza">Beleza</a>
       <a href="#floripa">Floripa</a>
-      <a href="#presentes" class="menu__cta">Presentes</a>
+      <a href="#presentes">Presentes</a>
+      <a href="#rsvp" class="menu__cta">Confirmar presença</a>
     </nav>
   </header>
 
@@ -45,30 +47,45 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
-      <img src="assets/img/orquidea.webp" alt="" class="hero__flower hero__flower--left" aria-hidden="true">
-      <img src="assets/img/flor-amarela.webp" alt="" class="hero__flower hero__flower--right" aria-hidden="true">
-
-      <div class="hero__text">
-        <p class="eyebrow">Vamos nos casar</p>
-        <h1 class="hero__names">
-          Nayana
-          <span class="hero__amp">&amp;</span>
-          João Gabriel
-        </h1>
-        <p class="hero__date">
-          <span>01</span><i></i><span>05</span><i></i><span>2027</span>
-        </p>
-        <p class="hero__place">Villa Casarão · Ribeirão da Ilha · Florianópolis</p>
+      <div class="hero__top">
+        <div class="frame frame--top" aria-hidden="true">
+          <span class="frame__vine"></span>
+          <img src="assets/img/canto-topo-esq.webp" width="670" height="1100" alt="" class="frame__corner frame__corner--left">
+          <img src="assets/img/canto-topo-dir.webp" width="647" height="1100" alt="" class="frame__corner frame__corner--right">
+        </div>
+        <blockquote class="hero__quote">
+          “Lindo é quando alguém escolhe pousar ao teu lado, podendo voar. Podendo encontrar até outros ninhos,
+          outros caminhos, escolhe ficar.”
+        </blockquote>
       </div>
 
       <figure class="hero__art">
         <img
           src="assets/img/casarao-1100.webp"
           srcset="assets/img/casarao-1100.webp 1100w, assets/img/casarao-2000.webp 2000w"
-          sizes="(min-width: 1100px) 1000px, 92vw"
-          width="2000" height="1415"
+          sizes="(min-width: 1100px) 1000px, 96vw"
+          width="2000" height="1315"
           alt="Aquarela da Villa Casarão: casarão branco com janelas azuis entre duas árvores floridas">
       </figure>
+
+      <div class="hero__text">
+        <img src="assets/img/ramo-esq.webp" alt="" class="hero__sprig hero__sprig--left" aria-hidden="true">
+        <img src="assets/img/ramo-dir.webp" alt="" class="hero__sprig hero__sprig--right" aria-hidden="true">
+        <h1 class="hero__names">
+          <img src="assets/img/nomes.webp" width="1800" height="238" alt="Nayana &amp; João Gabriel">
+        </h1>
+        <p class="hero__invite">convidam para a celebração da sua união</p>
+        <p class="hero__date">
+          <span>01</span><i></i><span>05</span><i></i><span>2027</span>
+        </p>
+        <p class="hero__time">às 14h</p>
+        <p class="hero__place">Villa Casarão · Ribeirão da Ilha · Florianópolis</p>
+
+        <div class="actions">
+          <a class="btn" href="#rsvp">Confirmar presença</a>
+          <a class="btn btn--ghost" href="#evento">Informações</a>
+        </div>
+      </div>
 
       <div class="countdown" id="countdown" aria-live="polite">
         <div><strong data-unit="dias">--</strong><span>dias</span></div>
@@ -84,59 +101,186 @@
         <p class="eyebrow">Sábado, 1º de maio de 2027</p>
         <h2>O grande dia</h2>
         <p class="lead">
-          Com muita alegria, <strong>Nayana Rezende Vieira</strong> e <strong>João Gabriel Zago</strong>
-          convidam você para celebrar este momento ao lado deles.
+          Com muita alegria, <strong>Nayana</strong> e <strong>João Gabriel</strong>
+          convidam você para celebrar a sua união.
         </p>
       </div>
 
       <div class="details">
         <article class="detail">
-          <svg class="detail__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+          <span class="detail__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg></span>
           <h3>Data</h3>
           <p>Sábado<br>1º de maio de 2027</p>
         </article>
         <article class="detail">
-          <svg class="detail__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span class="detail__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
           <h3>Horário</h3>
           <p>14h<br><small>Chegue com 30 min de antecedência</small></p>
         </article>
         <article class="detail">
-          <svg class="detail__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          <span class="detail__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-6-5.6-6-10.2a6 6 0 0 1 12 0C18 14.4 12 20 12 20z"/><circle cx="12" cy="9.8" r="2.2"/></svg></span>
           <h3>Local</h3>
           <p>Villa Casarão<br><small>Rod. Baldicero Filomeno, 11789<br>Ribeirão da Ilha · Florianópolis/SC</small></p>
         </article>
         <article class="detail">
-          <svg class="detail__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2.5-1.8 4-1.7-.8V20.5H8V9.2l-1.7.8-1.8-4z"/></svg>
+          <span class="detail__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5 12 6l3-2.5 4.5 2.5-1.8 4-1.7-.8V20.5H8V9.2l-1.7.8-1.8-4z"/></svg></span>
           <h3>Traje</h3>
-          <p>Esporte fino<br><small>(smart casual)</small></p>
+          <p>Social</p>
+          <a class="detail__link" href="#traje">Ver guia do traje</a>
         </article>
       </div>
+
+      <p class="reception">Após a cerimônia, os convidados serão recepcionados no mesmo local.</p>
 
       <div class="actions">
         <a class="btn" id="googleCal" href="#" target="_blank" rel="noopener">Adicionar ao Google Agenda</a>
         <button class="btn btn--ghost" id="icsDownload" type="button">Baixar para iPhone / Outlook</button>
       </div>
+    </section>
 
-      <div class="dress">
-        <h3>Sobre o traje esporte fino</h3>
-        <div class="dress__grid">
-          <div>
-            <h4>Para elas</h4>
-            <p>Vestidos midi ou longos, macacões, conjuntos de saia ou calça em tecidos leves. Por gentileza, evite o branco e tons muito claros, reservados à noiva.</p>
-          </div>
-          <div>
-            <h4>Para eles</h4>
-            <p>Calça social ou de alfaiataria, camisa e, se quiser, blazer. A gravata é opcional. Sapato social, mocassim ou tênis de couro limpo.</p>
-          </div>
-          <div>
-            <h4>Fique atento</h4>
-            <p>Parte do espaço tem gramado: saltos grossos ou plataformas são mais confortáveis. Em maio é outono em Floripa e a noite costuma esfriar, então leve um casaquinho.</p>
-          </div>
+    <!-- ============ TRAJE ============ -->
+    <section class="section section--tint dress" id="traje">
+      <div class="section__head">
+        <p class="eyebrow">Dress code</p>
+        <h2>Traje social</h2>
+        <p class="lead">
+          Queremos todos lindos e confortáveis para celebrar com a gente!
+          Aqui vai um guia rápido para acertar no visual.
+        </p>
+      </div>
+
+      <div class="formality" role="img" aria-label="Escala de formalidade: esporte, esporte fino, social (o nosso) e black tie">
+        <div class="formality__track">
+          <span class="formality__stop"><i></i>Esporte</span>
+          <span class="formality__stop"><i></i>Esporte fino</span>
+          <span class="formality__stop is-ours"><i></i>Social<b>o nosso</b></span>
+          <span class="formality__stop"><i></i>Black tie</span>
         </div>
+      </div>
+
+      <div class="looks">
+        <article class="look">
+          <svg class="look__art" viewBox="0 0 120 200" aria-hidden="true">
+            <path d="M60 15c0-3 1-5 3.5-5s3.5 2 3.5 4.2c0 2.6-2.4 3.6-4.6 4.6L60 20"/><path d="M60 20 31 36.5c-2 1.2-1.3 3.5 1 3.5h56c2.3 0 3-2.3 1-3.5z"/>
+            <path d="M46 40l2.5 16M74 40l-2.5 16"/>
+            <path d="M48.5 56c3 3 6.5 5 11.5 5s8.5-2 11.5-5l-1.6 28H50.1z"/>
+            <path d="M50.1 84c3.5 1.6 6.6 2.2 9.9 2.2s6.4-.6 9.9-2.2"/>
+            <path d="M50.1 86.2C46 120 38 160 26 190c11 4 22 6 34 6s23-2 34-6c-12-30-20-70-24.1-103.8"/>
+            <path class="thin" d="M56 88c-2 34-5 70-10 104M64 88c2 34 5 70 10 104M60 88v108M60 61v23"/>
+          </svg>
+          <div class="look__body">
+            <h3>Para elas</h3>
+            <ul class="dos">
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vestido longo ou midi</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Macacão ou conjunto elegante</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tecidos nobres: crepe, cetim, seda, renda</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Salto bloco, plataforma ou sandália elegante</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Branco, off-white e tons muito claros: são da noiva</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Looks de praia ou muito curtos</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="look">
+          <svg class="look__art" viewBox="0 0 120 200" aria-hidden="true">
+            <path d="M60 15c0-3 1-5 3.5-5s3.5 2 3.5 4.2c0 2.6-2.4 3.6-4.6 4.6L60 20"/><path d="M60 20 31 36.5c-2 1.2-1.3 3.5 1 3.5h56c2.3 0 3-2.3 1-3.5z"/>
+            <path d="M52 37l8 6 8-6"/>
+            <path d="M52 37 30 43c-4 1-6 4-6 8l-2 100h12M68 37l22 6c4 1 6 4 6 8l2 100H86"/>
+            <path d="M34 151l-1-78M86 151l1-78M34 151l26 6 26-6"/>
+            <path d="M52 37l-6 26 7 3-3 6 10 38M68 37l6 26-7 3 3 6-10 38"/>
+            <path class="fill" d="M60 43l-3 4 2 3-3 30 4 6 4-6-3-30 2-3z"/>
+            <circle cx="60" cy="122" r="1.6"/><circle cx="60" cy="136" r="1.6"/>
+            <path class="thin" d="M40 120h11M69 120h11M72 72h8"/>
+          </svg>
+          <div class="look__body">
+            <h3>Para eles</h3>
+            <ul class="dos">
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Terno completo (paletó e calça)</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Camisa social</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gravata: bem-vinda e deixa tudo mais elegante</span></li>
+              <li class="yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sapato social e cinto</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Jeans, bermuda ou camisa polo</span></li>
+              <li class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg><span>Tênis</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="heads-up">
+        <article>
+          <span class="heads-up__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5h17v-1c0-1.1-.8-2-1.9-2.2l-4.1-.8-3-4.3c-.7-1-2.1-1-2.8 0L5 13.2l-1.5 1.3z"/><path d="M5 15.5v3.5h2.6v-3.5"/><path d="M12 21l1-2.2 1 2.2 1-2.2 1 2.2 1-2.2 1 2.2"/></svg></span>
+          <div><h4>Tem gramado</h4><p>Parte do espaço é na grama: prefira saltos grossos ou plataformas.</p></div>
+        </article>
+        <article>
+          <span class="heads-up__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5a7.5 7.5 0 1 0 4.4 12.7A7.8 7.8 0 0 1 15.5 4.5z"/><path d="M18 4v3M16.5 5.5h3"/></svg></span>
+          <div><h4>A noite esfria</h4><p>Maio é outono em Floripa, com noites por volta de 15&nbsp;°C. Leve um casaquinho ou xale.</p></div>
+        </article>
+        <article>
+          <span class="heads-up__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M6.7 17.3 17.3 6.7"/></svg></span>
+          <div><h4>Branco é da noiva</h4><p>Evite branco, off-white, bege muito claro e tons perolados.</p></div>
+        </article>
       </div>
     </section>
 
-    <!-- ============ COMO CHEGAR ============ -->
+    <!-- ============ RSVP ============ -->
+    <section class="section rsvp" id="rsvp">
+      <img src="assets/img/ramo-esq.webp" alt="" class="rsvp__sprig rsvp__sprig--left" aria-hidden="true">
+      <img src="assets/img/ramo-dir.webp" alt="" class="rsvp__sprig rsvp__sprig--right" aria-hidden="true">
+
+      <div class="section__head">
+        <span class="seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></span>
+        <p class="eyebrow">RSVP</p>
+        <h2>Confirme sua presença</h2>
+        <p class="lead">
+          Confirme até <strong>15 de janeiro de 2027</strong>. Leva menos de um minuto:
+          basta uma resposta por convite.
+        </p>
+      </div>
+
+      <form class="rsvp__form" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="rsvp-nome">Seu nome</label>
+          <input id="rsvp-nome" name="nome" type="text" autocomplete="name" placeholder="Como está no convite" required>
+        </div>
+
+        <fieldset class="field">
+          <legend>Você vem?</legend>
+          <div class="answer">
+            <label class="answer__opt">
+              <input type="radio" name="presenca" value="Sim" required>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sim, estarei lá!</span>
+            </label>
+            <label class="answer__opt">
+              <input type="radio" name="presenca" value="Não">
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Não poderei ir</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field rsvp__count" id="rsvpIfYes" hidden>
+          <span class="rsvp__label" id="rsvp-pessoas-label">Quantas pessoas, contando com você?</span>
+          <div class="stepper" role="group" aria-labelledby="rsvp-pessoas-label">
+            <button type="button" class="stepper__btn" data-step="-1" aria-label="Menos uma pessoa">−</button>
+            <output class="stepper__value" id="rsvpPessoas" name="pessoas" aria-live="polite">1</output>
+            <button type="button" class="stepper__btn" data-step="1" aria-label="Mais uma pessoa">+</button>
+          </div>
+        </div>
+
+        <div class="field rsvp__extra">
+          <button type="button" class="rsvp__more" id="rsvpMore" aria-expanded="false" aria-controls="rsvp-obs">+ Restrição alimentar ou recado <small>(opcional)</small></button>
+          <textarea id="rsvp-obs" name="observacoes" rows="3" placeholder="Ex.: sou vegetariana · alergia a frutos do mar · um recado para os noivos" aria-label="Restrição alimentar ou recado" hidden></textarea>
+        </div>
+
+        <p class="rsvp__status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        <button class="btn btn--lg" type="submit">Confirmar</button>
+      </form>
+
+      <div class="rsvp__closed" id="rsvpClosed" hidden>
+        <p>O prazo de confirmação terminou em 15 de janeiro de 2027. Se precisar falar com a gente, mande uma mensagem diretamente para os noivos.</p>
+      </div>
+    </section>
+
+<!-- ============ COMO CHEGAR ============ -->
     <section class="section section--tint" id="como-chegar">
       <div class="section__head">
         <p class="eyebrow">Sul da Ilha</p>
@@ -204,7 +348,7 @@
       <div class="stays" id="stays"></div>
 
       <aside class="note">
-        <img src="assets/img/flor-amarela.webp" alt="" aria-hidden="true">
+        <img src="assets/img/ramo-dir.webp" alt="" aria-hidden="true">
         <div>
           <h3>Dicas para economizar</h3>
           <ul>
@@ -289,9 +433,8 @@
       <div class="places" id="places"></div>
     </section>
 
-    <!-- ============ PRESENTES ============ -->
+        <!-- ============ PRESENTES ============ -->
     <section class="section gifts" id="presentes">
-      <img src="assets/img/orquidea.webp" alt="" class="gifts__flower" aria-hidden="true">
       <p class="eyebrow">Lista de presentes</p>
       <h2>Presentes</h2>
       <p class="lead">
@@ -304,9 +447,16 @@
   </main>
 
   <footer class="footer">
-    <p class="footer__names">Nayana <span>&amp;</span> João Gabriel</p>
-    <p>01 · 05 · 2027 · Florianópolis</p>
-    <p class="footer__credit">Aquarelas por Gloriar-te</p>
+    <div class="footer__body">
+      <img src="assets/img/nomes.webp" width="1800" height="238" alt="Nayana &amp; João Gabriel" class="footer__names">
+      <p>01 · 05 · 2027 · Florianópolis</p>
+      <p class="footer__credit">Aquarelas por Gloriar-te</p>
+    </div>
+    <div class="frame frame--bottom" aria-hidden="true">
+      <span class="frame__vine"></span>
+      <img src="assets/img/canto-base-esq.webp" width="607" height="1100" alt="" class="frame__corner frame__corner--left">
+      <img src="assets/img/canto-base-dir.webp" width="511" height="1100" alt="" class="frame__corner frame__corner--right">
+    </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
