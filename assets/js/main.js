@@ -34,13 +34,6 @@
       text: 'O próprio bairro do casamento. Pousadas charmosas e casas de temporada à beira-mar, em clima de vila açoriana. Poucas opções, então reserve cedo.'
     },
     {
-      area: 'Região do aeroporto',
-      search: 'Carianos, Florianópolis',
-      dist: '20–25 min',
-      price: '$ – $$',
-      text: 'Bairros como Carianos, Tapera e Costeira do Pirajubaé. Hotéis práticos e apartamentos com bons preços, ótimos para quem chega e vai embora de avião.'
-    },
-    {
       area: 'Campeche e Armação',
       search: 'Campeche, Florianópolis',
       dist: '25–40 min',
@@ -98,12 +91,6 @@
       region: 'Sul da Ilha', cost: 0, near: true,
       text: 'Para muitos, a praia mais bonita da Ilha. Acesso só por trilha (cerca de 1h30, nível moderado) a partir do Pântano do Sul ou do Matadeiro.',
       q: 'Lagoinha do Leste Florianópolis'
-    },
-    {
-      name: 'Pântano do Sul',
-      region: 'Sul da Ilha', cost: 2, near: true,
-      text: 'Vila de pescadores com clima raiz. Não deixe de conhecer o tradicional Bar do Arante, com milhares de bilhetes de visitantes nas paredes.',
-      q: 'Bar do Arante Pântano do Sul'
     },
     {
       name: 'Ilha do Campeche',
@@ -376,7 +363,7 @@
             '<h3>' + (going ? 'Obrigado, ' : 'Obrigado por avisar, ') + first.replace(/[<>&"]/g, '') + '!</h3>' +
             '<p>' + (going
               ? (count > 1 ? 'Confirmamos ' + count + ' pessoas. ' : 'Presença confirmada. ') +
-                'Mal podemos esperar para celebrar com você no dia 1º de maio!'
+                'Nos vemos no dia 1º de maio!'
               : 'Sentiremos sua falta, mas ficamos felizes com o carinho.') + '</p></div>';
         })
         .catch(function () {
@@ -428,7 +415,7 @@
 
   /* ---------- Animação ao rolar ---------- */
   function setupReveal() {
-    document.querySelectorAll('.section__head, .details, .dress, .map-wrap, .tip, .note, .beauty__card, .formality, .look, .heads-up, .rsvp__form, .gifts > *')
+    document.querySelectorAll('.section__head, .details, .dress, .map-wrap, .tip, .formality, .look, .heads-up, .rsvp__form, .gifts > *')
       .forEach(function (n) { n.classList.add('reveal'); });
     var items = document.querySelectorAll('.reveal');
     if (!('IntersectionObserver' in window)) {
@@ -443,6 +430,58 @@
     items.forEach(function (n) { io.observe(n); });
   }
 
+  /* ---------- Música ----------
+     Navegadores não deixam tocar som sozinho: a música começa no primeiro toque/clique
+     na página (ou no botão). Se a pessoa pausar, a escolha fica guardada. */
+  function setupMusic() {
+    var audio = document.getElementById('bgMusic');
+    var btn = document.getElementById('musicToggle');
+    if (!audio || !btn) return;
+    var label = btn.querySelector('.music__label');
+    var KEY = 'nj-musica-off';
+    // Eventos que os navegadores aceitam como "gesto" para liberar o som
+    var GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown'];
+    var userOff = false;
+    try { userOff = localStorage.getItem(KEY) === '1'; } catch (e) {}
+
+    audio.volume = 0.5;
+    btn.hidden = false;
+    // Se o arquivo não existir, some com o botão
+    function missing() { btn.hidden = true; stopAuto(); }
+    audio.addEventListener('error', missing);
+    if (audio.error || audio.networkState === audio.NETWORK_NO_SOURCE) missing();
+
+    function render(playing) {
+      btn.classList.toggle('is-playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? 'Pausar música' : 'Tocar música');
+      label.textContent = playing ? 'Pausar' : 'Tocar música';
+    }
+    audio.addEventListener('play', function () { render(true); });
+    audio.addEventListener('pause', function () { render(false); });
+
+    function play() {
+      var p = audio.play();
+      if (p && p.then) p.then(stopAuto, function () { render(false); });
+      else stopAuto();
+    }
+    function remember(off) { try { localStorage.setItem(KEY, off ? '1' : '0'); } catch (e) {} }
+
+    btn.addEventListener('click', function () {
+      stopAuto();
+      if (audio.paused) { remember(false); play(); }
+      else { remember(true); audio.pause(); }
+    });
+
+    function auto(e) { if (!btn.contains(e.target) && audio.paused) play(); }
+    function stopAuto() {
+      GESTURES.forEach(function (t) { document.removeEventListener(t, auto, true); });
+    }
+    if (!userOff && !btn.hidden) {
+      GESTURES.forEach(function (t) { document.addEventListener(t, auto, true); });
+    }
+  }
+
   renderStays();
   renderPlaces();
   startCountdown();
@@ -450,4 +489,5 @@
   setupRsvp();
   setupMenu();
   setupReveal();
+  setupMusic();
 })();
